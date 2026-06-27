@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> - VulnShop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">VulnShop</a>
+    <nav>
+      <a href="/products">Products</a>
+      <% if (currentUser) { %>
+        <a href="/profile">Profile</a>
+        <a href="/orders/<%= currentUser.id %>">Orders</a>
+        <% if (showAdminLink) { %>
+          <a href="/admin">Admin</a>
+        <% } %>
+        <form action="/logout" method="post" class="inline">
+          <button type="submit">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </nav>
+  </header>
+  <main class="page">

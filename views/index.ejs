@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow">Cybersecurity learning lab</p>
+    <h1>VulnShop</h1>
+    <p>A deliberately vulnerable shopping app for local penetration testing practice with Burp Suite, SQLmap, and manual payloads.</p>
+    <div class="actions">
+      <a class="button" href="/products">Browse products</a>
+      <a class="button secondary" href="/login">Login</a>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Sample Accounts</h2>
+    <table>
+      <thead>
+        <tr><th>User</th><th>Password</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>admin</td><td>admin123</td><td>admin</td></tr>
+        <tr><td>alice</td><td>password123</td><td>user</td></tr>
+        <tr><td>bob</td><td>qwerty</td><td>user</td></tr>
+        <tr><td>charlie</td><td>letmein</td><td>user</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid three">
+  <article>
+    <h2>Injection</h2>
+    <p>Login and product search intentionally concatenate user input into SQL statements.</p>
+  </article>
+  <article>
+    <h2>XSS</h2>
+    <p>Reviews render stored markup, and search reflects the query without escaping.</p>
+  </article>
+  <article>
+    <h2>Access Control</h2>
+    <p>Order history and admin routes are exposed for IDOR and broken access control practice.</p>
+  </article>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,12 @@
+HTTP/1.1 302 Found
+X-Powered-By: Express
+Location: /profile
+Vary: Accept
+Content-Type: text/plain; charset=utf-8
+Content-Length: 30
+Set-Cookie: connect.sid=s%3Avulnshop-session-1018.Jdh%2FrmWhoieBFAP7XKNKPZzeMsiES2y94AyXCfPYHgw; Path=/
+Date: Sat, 27 Jun 2026 13:22:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+Found. Redirecting to /profile

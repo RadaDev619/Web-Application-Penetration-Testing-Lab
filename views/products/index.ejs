@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<section>
+  <h1>Products</h1>
+  <form method="get" action="/products" class="search">
+    <!-- VULNERABILITY: SQL Injection in q. Try q=' OR 1=1 -- -->
+    <input name="q" value="<%= query %>" placeholder="Search products">
+    <button type="submit">Search</button>
+  </form>
+  <% if (query) { %>
+    <!-- VULNERABILITY: Reflected XSS. The query is rendered unescaped. -->
+    <p class="notice">Search results for <%- query %></p>
+  <% } %>
+</section>
+
+<section class="product-grid">
+  <% products.forEach((product) => { %>
+    <article class="product">
+      <img src="<%= product.image %>" alt="">
+      <h2><a href="/products/<%= product.id %>"><%= product.name %></a></h2>
+      <p><%= product.description %></p>
+      <strong>$<%= product.price.toFixed(2) %></strong>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('../partials/footer') %>

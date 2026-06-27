@@ -1,0 +1,85 @@
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: text/html; charset=utf-8
+Content-Length: 2255
+ETag: W/"8cf-BPMAh/Q64ceLguUAL+eNOzO5czk"
+Set-Cookie: connect.sid=s%3Avulnshop-session-1019.Od9ElQ4MBdeWIvQURYweZ6zYHrb3ve7Or8BvsUB0eck; Path=/
+Date: Sat, 27 Jun 2026 13:22:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products - VulnShop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">VulnShop</a>
+    <nav>
+      <a href="/products">Products</a>
+      
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      
+    </nav>
+  </header>
+  <main class="page">
+
+
+<section>
+  <h1>Products</h1>
+  <form method="get" action="/products" class="search">
+    <!-- VULNERABILITY: SQL Injection in q. Try q=' OR 1=1 -- -->
+    <input name="q" value="&#39; OR 1=1 -- " placeholder="Search products">
+    <button type="submit">Search</button>
+  </form>
+  
+    <!-- VULNERABILITY: Reflected XSS. The query is rendered unescaped. -->
+    <p class="notice">Search results for ' OR 1=1 -- </p>
+  
+</section>
+
+<section class="product-grid">
+  
+    <article class="product">
+      <img src="/css/product-mug.svg" alt="">
+      <h2><a href="/products/1">Burp Suite Mug</a></h2>
+      <p>A ceramic mug for proxy-fueled study sessions.</p>
+      <strong>$14.99</strong>
+    </article>
+  
+    <article class="product">
+      <img src="/css/product-stickers.svg" alt="">
+      <h2><a href="/products/2">SQLMap Sticker Pack</a></h2>
+      <p>Laptop stickers inspired by classic injection testing.</p>
+      <strong>$6.50</strong>
+    </article>
+  
+    <article class="product">
+      <img src="/css/product-notebook.svg" alt="">
+      <h2><a href="/products/3">Payload Notebook</a></h2>
+      <p>Grid paper notebook for writing payload ideas.</p>
+      <strong>$11.25</strong>
+    </article>
+  
+    <article class="product">
+      <img src="/css/product-hoodie.svg" alt="">
+      <h2><a href="/products/4">CTF Hoodie</a></h2>
+      <p>Comfortable hoodie for late-night lab work.</p>
+      <strong>$39.99</strong>
+    </article>
+  
+</section>
+
+  </main>
+  <footer class="footer">
+    <p>Local lab application. Vulnerabilities are intentional and marked in source comments.</p>
+    <p><a href="/debug/logs">Public debug logs</a> | <a href="/api/products">Products API</a> | <a href="/api/search?q=mug">Search API</a></p>
+  </footer>
+</body>
+</html>
+

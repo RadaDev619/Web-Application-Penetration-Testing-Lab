@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+
+<section class="narrow">
+  <h1>Password Reset</h1>
+  <% if (message) { %><p class="notice"><%= message %></p><% } %>
+  <form method="post" action="/password-reset" class="stack">
+    <!-- VULNERABILITY: no token, email proof, old password check, or rate limiting. -->
+    <label>
+      Username
+      <input name="username" required>
+    </label>
+    <label>
+      New password
+      <input name="newPassword" type="password" required>
+    </label>
+    <button type="submit">Reset password</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,75 @@
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: text/html; charset=utf-8
+Content-Length: 2098
+ETag: W/"832-H1gusNIxt8dWNXNbcI2yw3l9OT8"
+Set-Cookie: connect.sid=s%3Avulnshop-session-1025.N%2BA000seYtIFvfU8asHIxB568OP%2BJ7xihoAaqoygGrA; Path=/
+Date: Sat, 27 Jun 2026 13:22:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burp Suite Mug - VulnShop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">VulnShop</a>
+    <nav>
+      <a href="/products">Products</a>
+      
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      
+    </nav>
+  </header>
+  <main class="page">
+
+
+<article class="product-detail">
+  <img src="/css/product-mug.svg" alt="">
+  <div>
+    <h1>Burp Suite Mug</h1>
+    <p>A ceramic mug for proxy-fueled study sessions.</p>
+    <p class="price">$14.99</p>
+  </div>
+</article>
+
+<section class="comments">
+  <h2>Reviews</h2>
+  <form method="post" action="/products/1/reviews" class="stack">
+    <!-- VULNERABILITY: Stored XSS. Comments are saved and rendered without escaping. -->
+    <textarea name="comment" rows="4" placeholder="Leave a review"></textarea>
+    <button type="submit">Post review</button>
+  </form>
+
+  
+    <article class="comment">
+      <div class="comment-meta">alice on 2026-06-27 13:22:56</div>
+      <div class="comment-body"><script>document.body.insertAdjacentHTML('afterbegin','<div style=background:red;color:white;padding:20px;font-size:30px>STORED-XSS-POC</div>')</script></div>
+    </article>
+  
+    <article class="comment">
+      <div class="comment-meta">bob on 2026-06-27 12:59:00</div>
+      <div class="comment-body"><script>console.log("Stored XSS demo from seeded review")</script>Nice mug.</div>
+    </article>
+  
+    <article class="comment">
+      <div class="comment-meta">alice on 2026-06-27 12:59:00</div>
+      <div class="comment-body">Perfect for long recon sessions.</div>
+    </article>
+  
+</section>
+
+  </main>
+  <footer class="footer">
+    <p>Local lab application. Vulnerabilities are intentional and marked in source comments.</p>
+    <p><a href="/debug/logs">Public debug logs</a> | <a href="/api/products">Products API</a> | <a href="/api/search?q=mug">Search API</a></p>
+  </footer>
+</body>
+</html>
+

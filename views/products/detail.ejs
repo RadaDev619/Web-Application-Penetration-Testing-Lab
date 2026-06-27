@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<article class="product-detail">
+  <img src="<%= product.image %>" alt="">
+  <div>
+    <h1><%= product.name %></h1>
+    <p><%= product.description %></p>
+    <p class="price">$<%= product.price.toFixed(2) %></p>
+  </div>
+</article>
+
+<section class="comments">
+  <h2>Reviews</h2>
+  <form method="post" action="/products/<%= product.id %>/reviews" class="stack">
+    <!-- VULNERABILITY: Stored XSS. Comments are saved and rendered without escaping. -->
+    <textarea name="comment" rows="4" placeholder="Leave a review"></textarea>
+    <button type="submit">Post review</button>
+  </form>
+
+  <% reviews.forEach((review) => { %>
+    <article class="comment">
+      <div class="comment-meta"><%= review.username %> on <%= review.created_at %></div>
+      <div class="comment-body"><%- review.comment %></div>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('../partials/footer') %>

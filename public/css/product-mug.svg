@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#f7faf9"/>
+  <path d="M142 82h150v122c0 38-31 70-70 70h-10c-39 0-70-32-70-70z" fill="#ffffff" stroke="#1f7a6d" stroke-width="10"/>
+  <path d="M292 120h40c27 0 48 21 48 48s-21 48-48 48h-40" fill="none" stroke="#1f7a6d" stroke-width="16"/>
+  <text x="172" y="174" font-family="Arial" font-size="36" font-weight="700" fill="#15181f">Proxy</text>
+</svg>

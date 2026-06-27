@@ -1,0 +1,129 @@
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: text/html; charset=utf-8
+Content-Length: 2840
+ETag: W/"b18-Dgk91sI75YaTxgS2vXf+V90Vi6k"
+Set-Cookie: connect.sid=s%3Avulnshop-session-1022.qyJdRjpmk7sGljLW%2B3lK7NTftmFHz%2FlAVMKEbMJWntQ; Path=/
+Date: Sat, 27 Jun 2026 13:22:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard - VulnShop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">VulnShop</a>
+    <nav>
+      <a href="/products">Products</a>
+      
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      
+    </nav>
+  </header>
+  <main class="page">
+
+
+<section>
+  <h1>Admin Dashboard</h1>
+  <p class="notice">This route is intentionally accessible without server-side admin authorization.</p>
+</section>
+
+<section class="grid two">
+  <div class="panel">
+    <h2>Users</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Username</th><th>Password</th><th>Email</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td>1</td>
+            <td>admin</td>
+            <td>admin123</td>
+            <td>admin@vulnshop.local</td>
+            <td>admin</td>
+          </tr>
+        
+          <tr>
+            <td>2</td>
+            <td>alice</td>
+            <td>password123</td>
+            <td>alice@vulnshop.local</td>
+            <td>user</td>
+          </tr>
+        
+          <tr>
+            <td>3</td>
+            <td>bob</td>
+            <td>qwerty</td>
+            <td>bob@vulnshop.local</td>
+            <td>user</td>
+          </tr>
+        
+          <tr>
+            <td>4</td>
+            <td>charlie</td>
+            <td>letmein</td>
+            <td>charlie@vulnshop.local</td>
+            <td>user</td>
+          </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Products</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td>1</td>
+            <td>Burp Suite Mug</td>
+            <td>$14.99</td>
+          </tr>
+        
+          <tr>
+            <td>2</td>
+            <td>SQLMap Sticker Pack</td>
+            <td>$6.50</td>
+          </tr>
+        
+          <tr>
+            <td>3</td>
+            <td>Payload Notebook</td>
+            <td>$11.25</td>
+          </tr>
+        
+          <tr>
+            <td>4</td>
+            <td>CTF Hoodie</td>
+            <td>$39.99</td>
+          </tr>
+        
+      </tbody>
+    </table>
+    <p>Debug log path: <code>D:\2026\penTest\webTest\public\logs\debug.log</code></p>
+    <p><a href="/debug/logs">Open exposed debug logs</a></p>
+  </div>
+</section>
+
+  </main>
+  <footer class="footer">
+    <p>Local lab application. Vulnerabilities are intentional and marked in source comments.</p>
+    <p><a href="/debug/logs">Public debug logs</a> | <a href="/api/products">Products API</a> | <a href="/api/search?q=mug">Search API</a></p>
+  </footer>
+</body>
+</html>
+

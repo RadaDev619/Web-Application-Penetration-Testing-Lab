@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<section>
+  <h1>Order History</h1>
+  <p class="notice">
+    Showing orders for user ID <%= requestedUserId %>
+    <% if (owner) { %>(<%= owner.username %>)<% } %>
+  </p>
+  <!-- VULNERABILITY: IDOR. Change the numeric ID in /orders/:userId to view other users' orders. -->
+  <table>
+    <thead>
+      <tr>
+        <th>Order</th>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% orders.forEach((order) => { %>
+        <tr>
+          <td><%= order.id %></td>
+          <td><%= order.product_name %></td>
+          <td><%= order.quantity %></td>
+          <td>$<%= order.total.toFixed(2) %></td>
+          <td><%= order.status %></td>
+          <td><%= order.ordered_at %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

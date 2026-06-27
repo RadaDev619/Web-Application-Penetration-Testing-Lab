@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#f7faf9"/>
+  <path d="M168 78c20-28 124-28 144 0l72 50-40 64-36-20v90H172v-90l-36 20-40-64z" fill="#343b49"/>
+  <path d="M198 70c8 35 76 35 84 0" fill="none" stroke="#1f7a6d" stroke-width="12"/>
+  <text x="188" y="174" font-family="Arial" font-size="42" font-weight="700" fill="#fff">CTF</text>
+</svg>

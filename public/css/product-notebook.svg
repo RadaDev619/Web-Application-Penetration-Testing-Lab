@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#f7faf9"/>
+  <rect x="130" y="42" width="220" height="220" rx="12" fill="#ffffff" stroke="#343b49" stroke-width="8"/>
+  <rect x="130" y="42" width="46" height="220" rx="12" fill="#1f7a6d"/>
+  <path d="M202 94h112M202 132h112M202 170h112M202 208h84" stroke="#d9d5cc" stroke-width="8" stroke-linecap="round"/>
+  <text x="195" y="74" font-family="Arial" font-size="22" font-weight="700" fill="#15181f">Payloads</text>
+</svg>

@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<section class="profile">
+  <div>
+    <h1><%= user.username %>'s Profile</h1>
+    <% if (message) { %><p class="notice"><%= message %></p><% } %>
+    <img class="avatar" src="<%= user.profile_image || '/uploads/default-user.png' %>" alt="Profile image">
+    <dl>
+      <dt>User ID</dt><dd><%= user.id %></dd>
+      <dt>Email</dt><dd><%= user.email %></dd>
+      <dt>Role</dt><dd><%= user.role %></dd>
+      <dt>Plaintext password</dt><dd><%= user.password %></dd>
+    </dl>
+  </div>
+
+  <div class="panel">
+    <h2>Edit Profile</h2>
+    <form method="post" action="/profile" class="stack">
+      <label>
+        Email
+        <input name="email" value="<%= user.email %>">
+      </label>
+      <label>
+        Bio
+        <textarea name="bio" rows="4"><%= user.bio || '' %></textarea>
+      </label>
+      <button type="submit">Save profile</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Upload Profile Image</h2>
+    <form method="post" action="/profile/upload" enctype="multipart/form-data" class="stack">
+      <!-- VULNERABILITY: unrestricted upload into public/uploads. HTML/JS uploads are served directly. -->
+      <input type="file" name="profileImage">
+      <button type="submit">Upload</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Change Password</h2>
+    <form method="post" action="/profile/password" class="stack">
+      <!-- VULNERABILITY: CSRF. No CSRF token is required, and userId is trusted from the request body. -->
+      <input type="hidden" name="userId" value="<%= user.id %>">
+      <label>
+        New password
+        <input name="newPassword" type="password" required>
+      </label>
+      <button type="submit">Change password</button>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

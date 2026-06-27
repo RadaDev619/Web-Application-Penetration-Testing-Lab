@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#f7faf9"/>
+  <rect x="88" y="68" width="132" height="88" rx="12" fill="#1f7a6d" transform="rotate(-10 154 112)"/>
+  <rect x="242" y="82" width="150" height="92" rx="12" fill="#c5841d" transform="rotate(9 317 128)"/>
+  <rect x="146" y="166" width="178" height="76" rx="12" fill="#343b49" transform="rotate(-3 235 204)"/>
+  <text x="122" y="121" font-family="Arial" font-size="26" font-weight="700" fill="#fff">SQL</text>
+  <text x="276" y="137" font-family="Arial" font-size="24" font-weight="700" fill="#fff">XSS</text>
+  <text x="182" y="214" font-family="Arial" font-size="24" font-weight="700" fill="#fff">IDOR</text>
+</svg>

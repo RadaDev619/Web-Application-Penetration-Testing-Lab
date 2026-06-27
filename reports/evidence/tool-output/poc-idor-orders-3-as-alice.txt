@@ -1,0 +1,76 @@
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: text/html; charset=utf-8
+Content-Length: 1597
+ETag: W/"63d-K+fF4TBCSlHrxPmcgKpwa5NjT+M"
+Date: Sat, 27 Jun 2026 13:22:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order History - VulnShop</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">VulnShop</a>
+    <nav>
+      <a href="/products">Products</a>
+      
+        <a href="/profile">Profile</a>
+        <a href="/orders/2">Orders</a>
+        
+        <form action="/logout" method="post" class="inline">
+          <button type="submit">Logout</button>
+        </form>
+      
+    </nav>
+  </header>
+  <main class="page">
+
+
+<section>
+  <h1>Order History</h1>
+  <p class="notice">
+    Showing orders for user ID 3
+    (bob)
+  </p>
+  <!-- VULNERABILITY: IDOR. Change the numeric ID in /orders/:userId to view other users' orders. -->
+  <table>
+    <thead>
+      <tr>
+        <th>Order</th>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td>3</td>
+          <td>CTF Hoodie</td>
+          <td>1</td>
+          <td>$39.99</td>
+          <td>delivered</td>
+          <td>2026-06-27 12:59:00</td>
+        </tr>
+      
+    </tbody>
+  </table>
+</section>
+
+  </main>
+  <footer class="footer">
+    <p>Local lab application. Vulnerabilities are intentional and marked in source comments.</p>
+    <p><a href="/debug/logs">Public debug logs</a> | <a href="/api/products">Products API</a> | <a href="/api/search?q=mug">Search API</a></p>
+  </footer>
+</body>
+</html>
+
