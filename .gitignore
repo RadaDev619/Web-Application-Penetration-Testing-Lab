@@ -12,3 +12,5 @@ reports/evidence/edge-profile-*/
 reports/evidence/tool-output/*cookies*.txt
 reports/evidence/tool-output/cookies.txt
 reports/evidence/tool-output/sqlmap-output/
+output/
+tmp/
